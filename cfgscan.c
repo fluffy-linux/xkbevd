@@ -472,12 +472,12 @@ yylex(void)
         rtrn = yyGetString();
     else if (ch == '<')
         rtrn = yyGetKeyName();
+    else if (ch == EOF)
+        rtrn = END_OF_FILE;
     else if (isalpha(ch) || (ch == '_'))
         rtrn = yyGetIdent(ch);
     else if (isdigit(ch))
         rtrn = yyGetNumber(ch);
-    else if (ch == EOF)
-        rtrn = END_OF_FILE;
     else {
         fprintf(stderr, "Unexpected character %c (%d) in input stream\n",
                 ch, ch);
