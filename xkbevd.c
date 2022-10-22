@@ -216,15 +216,16 @@ parseArgs(int argc, char *argv[])
 }
 
 static Display *
-GetDisplay(char *program, char *dpyName, int *opcodeRtrn, int *evBaseRtrn)
+GetDisplay(const char *program, const char *displayName,
+           int *opcodeRtrn, int *evBaseRtrn)
 {
     int mjr, mnr, error;
-    Display *dpy;
+    Display *display;
 
     mjr = XkbMajorVersion;
     mnr = XkbMinorVersion;
-    dpy = XkbOpenDisplay(dpyName, evBaseRtrn, NULL, &mjr, &mnr, &error);
-    if (dpy == NULL) {
+    display = XkbOpenDisplay(displayName, evBaseRtrn, NULL, &mjr, &mnr, &error);
+    if (display == NULL) {
         switch (error) {
         case XkbOD_BadLibraryVersion:
             uInformation("%s was compiled with XKB version %d.%02d\n",
@@ -233,26 +234,26 @@ GetDisplay(char *program, char *dpyName, int *opcodeRtrn, int *evBaseRtrn)
                    mjr, mnr);
             break;
         case XkbOD_ConnectionRefused:
-            uError("Cannot open display \"%s\"\n", dpyName);
+            uError("Cannot open display \"%s\"\n", displayName);
             break;
         case XkbOD_NonXkbServer:
-            uError("XKB extension not present on %s\n", dpyName);
+            uError("XKB extension not present on %s\n", displayName);
             break;
         case XkbOD_BadServerVersion:
             uInformation("%s was compiled with XKB version %d.%02d\n",
                          program, XkbMajorVersion, XkbMinorVersion);
             uError("Server %s uses incompatible version %d.%02d\n",
-                   dpyName, mjr, mnr);
+                   displayName, mjr, mnr);
             break;
         default:
             uInternalError("Unknown error %d from XkbOpenDisplay\n", error);
         }
     }
     else if (synch)
-        XSynchronize(dpy, True);
+        XSynchronize(display, True);
     if (opcodeRtrn)
-        XkbQueryExtension(dpy, opcodeRtrn, evBaseRtrn, NULL, &mjr, &mnr);
-    return dpy;
+        XkbQueryExtension(display, opcodeRtrn, evBaseRtrn, NULL, &mjr, &mnr);
+    return display;
 }
 
 /***====================================================================***/
