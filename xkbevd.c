@@ -35,7 +35,7 @@
 #endif /* DFLT_XKBEVD_CONFIG */
 
 #ifndef DFLT_XKB_CONFIG_ROOT
-#define	DFLT_XKB_CONFIG_ROOT "/usr/X11R6/lib/xkb"
+#define	DFLT_XKB_CONFIG_ROOT "/usr/share/X11/xkb"
 #endif
 
 #ifndef DFLT_SYS_XKBEVD_CONFIG
