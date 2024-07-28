@@ -57,7 +57,6 @@ Display *       dpy = NULL;
 static const char *cfgFileName = NULL;
 int             xkbOpcode = 0;
 int             xkbEventCode = 0;
-Bool            detectableRepeat = False;
 
 static CfgEntryPtr config = NULL;
 static unsigned long eventMask = 0;

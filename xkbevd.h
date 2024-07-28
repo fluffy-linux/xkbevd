@@ -47,7 +47,6 @@ extern  int             scanStrLine;
 extern  Display *       dpy;
 extern  int             xkbOpcode;
 extern  int             xkbEventCode;
-extern  Bool            detectableRepeat;
 
 extern  XkbDescPtr      xkb;
 
