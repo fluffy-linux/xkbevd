@@ -156,7 +156,7 @@ SubstituteEventArgs(char *cmd, XkbEvent *ev)
     static char buf[1024];
     char *source, *sink;
 
-    if (index(cmd, '$') == NULL)
+    if (strchr(cmd, '$') == NULL)
         return cmd;
     buf[0] = '\0';
     sink = buf;
