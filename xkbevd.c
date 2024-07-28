@@ -402,7 +402,8 @@ static Bool
 ProcessMatchingConfig(XkbEvent * ev)
 {
     CfgEntryPtr cfg;
-    char buf[1024], *cmd;
+    char buf[1024];
+    const char *cmd;
     int ok;
 
     cfg = FindMatchingConfig(ev);
