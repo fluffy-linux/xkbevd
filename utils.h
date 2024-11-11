@@ -39,7 +39,9 @@
 #include	<X11/Xfuncs.h>
 #include 	<stdarg.h>
 #include	<stddef.h>
+#if !defined(_MSC_VER)
 #include	<strings.h>
+#endif
 
 _XFUNCPROTOBEGIN
 
@@ -87,6 +89,10 @@ extern void uError(const char *s, ...) _X_ATTRIBUTE_PRINTF(1, 2);
 extern void uInternalError(const char *s, ...) _X_ATTRIBUTE_PRINTF(1, 2);
 
 /***====================================================================***/
+
+#if defined(_MSC_VER)
+#define strcasecmp _stricmp
+#endif
 
 #define	NullString	((char *)NULL)
 
